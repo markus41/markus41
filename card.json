@@ -1,0 +1,43 @@
+{
+  "user": "markus41",
+  "title": "markus@ahling",
+  "portrait": "markus",
+  "joined": "2018-09-12",
+  "sections": [
+    { "rows": [
+      ["OS", "Omarchy (Arch Linux)"],
+      ["Uptime", "{uptime} on GitHub"],
+      ["Host", "The Lobbi"],
+      ["Kernel", "Co-founder and COO"],
+      ["Boot.Log", "U.S. Air Force, Amazon, Medline"],
+      ["IDE", "T3 Code, Claude Code, VS Code"],
+      null,
+      "languages",
+      null,
+      ["Hobbies.Games", "What Remains Ours, Unreal Engine"],
+      ["Hobbies.Home", "Home Assistant, two-button dog door"],
+      ["Hobbies.Linux", "Omarchy, custom Qt apps"],
+      ["Hobbies.Hardware", "Homelab, Legion Go"]
+    ] },
+    { "heading": "Contact", "rows": [
+      ["Website", "markusahling.com"],
+      ["Journal", "ahling.dev"],
+      ["LinkedIn", "markusahling"],
+      ["Location", "Sacramento, California"]
+    ] }
+  ],
+  "languages": {
+    "groups": {
+      "Systems": ["Rust", "C++", "C#", "Go", "C", "Zig", "Swift", "Kotlin", "Java"],
+      "Apps": ["TypeScript", "JavaScript", "Python"],
+      "Games": ["HLSL", "GDScript", "GLSL"],
+      "Data": ["SQL", "DAX", "VBA"],
+      "Interface": ["QML", "HTML", "CSS"],
+      "Infra": ["HCL", "YAML"]
+    },
+    "always": ["Rust", "HLSL", "DAX", "VBA", "YAML"],
+    "aliases": { "PLpgSQL": "SQL", "TSQL": "SQL" }
+  },
+  "skipOwners": ["EpicGames"],
+  "bulkCommitLines": 1000
+}
