@@ -1,11 +1,11 @@
 // Turn a picture into ASCII art by matching each cell to the glyph whose shape fits best.
 // Usage: node scripts/ascii.mjs <image> <font.ttf> <out.txt>
 // Needs ImageMagick. Crop to roughly 3:4 and make the background transparent first.
-// Bright areas get the most ink, so negate the picture for the light card.
+// Bright areas get the most ink, so negate the picture first to fill in hair and beard.
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
-const COLS = 58, ROWS = 38, CELL_W = 10, CELL_H = 20;
+const COLS = 38, ROWS = 25, CELL_W = 10, CELL_H = 20;
 const GLYPHS = [...` .'\`,:;-_~^"!|/\\()[]{}<>+=*ijltrcvxnuozskyLJTYCUXZmwqpdbkhao#MW&8%B@$gN`];
 
 const [image, font, out] = process.argv.slice(2);

@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { readActivity } from './activity.mjs';
 import { languageRows } from './languages.mjs';
 
-const COLS = 60, CHAR = 9.6, LINE = 20, TOP = 30, ART_X = 15, ART_COLS = 58, ART_CHAR = 364.8 / ART_COLS, ART_LINE = 500 / 38, TEXT_X = 392, WIDTH = 985;
+const COLS = 60, CHAR = 9.6, LINE = 20, TOP = 30, ART_X = 15, TEXT_X = 392, WIDTH = 985;
 const THEMES = {
   dark: { bg: '#161b22', text: '#c9d1d9', key: '#ffa657', value: '#a5d6ff', dots: '#616e7f', add: '#3fb950', del: '#f85149' },
   light: { bg: '#f6f8fa', text: '#24292f', key: '#953800', value: '#0a3069', dots: '#8c959f', add: '#1a7f37', del: '#cf222e' },
@@ -62,16 +62,14 @@ function cardLines(card, stats) {
 function draw(theme, art, lines) {
   const colors = THEMES[theme];
   const height = TOP + (lines.length - 1) * LINE + 20;
-  const artTop = (height - (art.length - 1) * ART_LINE + ART_CHAR) / 2;
+  const artTop = (height - (art.length - 1) * LINE + CHAR) / 2;
   const css = Object.entries(colors).filter(([name]) => name !== 'bg').map(([name, color]) => `.${name}{fill:${color}}`).join('');
   // A fixed length per line keeps the columns straight when GitHub scales the card or the font is missing.
   const text = (x, y, width, body) => (width ? `<text x="${x}" y="${y.toFixed(1)}" textLength="${width.toFixed(1)}">${body}</text>` : '');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${height}" viewBox="0 0 ${WIDTH} ${height}" font-family="Card,Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16">
 <style>@font-face{font-family:Card;src:url(data:font/woff2;base64,${font}) format('woff2')}text{white-space:pre;text-rendering:geometricPrecision;fill:${colors.text}}${css}</style>
 <rect width="${WIDTH}" height="${height}" rx="15" fill="${colors.bg}"/>
-<g font-size="${(ART_CHAR / 0.6).toFixed(2)}">
-${art.map((line, i) => text(ART_X, artTop + i * ART_LINE, line.length * ART_CHAR, escape(line))).join('\n')}
-</g>
+${art.map((line, i) => text(ART_X, artTop + i * LINE, line.length * CHAR, escape(line))).join('\n')}
 ${lines.map((spans, i) => text(TEXT_X, TOP + i * LINE, length(spans) * CHAR, spans.map((s) => `<tspan class="${s.style}">${escape(s.text)}</tspan>`).join(''))).join('\n')}
 </svg>
 `;
@@ -80,8 +78,8 @@ ${lines.map((spans, i) => text(TEXT_X, TOP + i * LINE, length(spans) * CHAR, spa
 const card = JSON.parse(read('card.json'));
 const stats = await readActivity(card);
 const lines = cardLines(card, stats);
+const art = read(`assets/${card.portrait}.txt`).trimEnd().split('\n');
 for (const theme of Object.keys(THEMES)) {
-  const art = read(`assets/${card.portrait}-${theme}.txt`).trimEnd().split('\n');
   writeFileSync(new URL(`../${theme}_mode.svg`, import.meta.url), draw(theme, art, lines));
 }
 console.log(JSON.stringify(stats));
